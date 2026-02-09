@@ -83,7 +83,6 @@ Use the pages below to explore the frontend in detail:
 - [[Pages]]
 - [[Modals & Components]]
 - [[UI & Styling Conventions]]
-- [[Known Limitations]]
 
 ---
 
