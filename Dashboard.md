@@ -44,7 +44,7 @@ A warning banner is displayed when items are running low on stock.
 - Contains a direct link to the **Inventory** page
 
 ```ts
-<Link to="/inventory">View Inventory</Link>```
+<Link to="/inventory">View Inventory</Link>
 
 ### 3. Statistics Overview
 
