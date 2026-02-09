@@ -1,93 +1,44 @@
 
 # AI-Pallet-Piler — Frontend Wiki
 
-This wiki documents the **frontend implementation** of the **AI-Pallet-Piler Platform (Warehouse Management System)**.
+Welcome to the **Frontend Wiki** of the **AI-Pallet-Piler (Warehouse Management System)**.
 
-The frontend is built as a **single-page application (SPA)** using **React and TypeScript**, with a strong focus on:
-- clear component separation
-- reusable UI patterns
-- role-based navigation and access control
-- maintainable, scalable frontend architecture
+This wiki documents the **frontend application only** and explains how each user-facing section of the platform is implemented.
 
-This wiki focuses **exclusively on the frontend**.  
+The frontend is built as a **single-page application (SPA)** using **React and TypeScript**, with a strong focus on clarity, scalability, and user experience.
 
 ---
 
-## Tech Stack Overview
+## Purpose of This Wiki
 
-- **React** (functional components & hooks)
-- **TypeScript**
-- **React Router v6** (nested routes & protected routes)
-- **Tailwind CSS** (utility-first styling)
-- **lucide-react** (icon library)
+This wiki is structured **per navigation item**, mirroring how users interact with the application.
 
----
-
-## Key Frontend Features
-
-- Shared application layout (Sidebar, TopBar, Footer)
-- Role-based navigation (Admin / Manager)
-- Route protection using `ProtectedRoute`
-- Product management UI:
-  - View products
-  - Create new products
-  - Edit existing products
-  - View product details (modal)
-  - Delete product confirmation
-- Inventory management UI:
-  - View inventory overview
-  - Low-stock alerts
-  - Multi-location inventory support
-  - Inventory details modal
-  - Edit inventory modal (per location)
-- Clean modal patterns with scroll locking and ESC handling
+Each wiki page corresponds to a section in the sidebar and explains:
+- the purpose of the page
+- its main features
+- key UI components
+- important implementation details
 
 ---
 
-## Application Pages
+## Application Navigation
 
-- **Dashboard** – Overview & alerts
-- **Products**
-  - Product list
-  - Add product
-  - Edit product
-  - Product details modal
-- **Inventory**
-  - Inventory overview
-  - Inventory details per product
-  - Multi-location inventory editing
-- **Users** *(work in progress)*
+Use the pages below to explore each part of the frontend:
+
+- [[Dashboard]] — Overview and alerts
+- [[Products]] — Product management (view, add, edit)
+- [[Inventory]] — Inventory monitoring and stock management
+- [[Users]] — User management *(work in progress)*
+- [[Settings]] — Application settings *(planned)*
 
 ---
 
-## Architecture Principles
+## Technical Overview
 
-- **Pages** handle routing and high-level UI
-- **Components** are reusable and UI-focused
-- **Context** manages global application state (authentication)
-- **Route guards** enforce role-based access
-- **Separation of concerns** between frontend and backend layers
-
----
-
-## Wiki Navigation
-
-Use the pages below to explore the frontend in detail:
-
-- [[Project Structure]]
-- [[Tech Stack]]
-- [[Routing]]
-- [[Authentication & Authorization]]
-- [[Navigation & Sidebar]]
-- [[Layout System]]
-- [[Pages]]
-- [[Modals & Components]]
-- [[UI & Styling Conventions]]
+- **Framework:** React (TypeScript)
+- **Routing:** React Router v6
+- **Styling:** Tailwind CSS
+- **Icons:** lucide-react
+- **State Management:** React Context (authentication)
 
 ---
-
-## Notes
-
-- This wiki reflects the current **MVP state** of the frontend.
-- Backend APIs are consumed by the frontend but are documented separately.
-- Some pages (Users, Settings) are still under active development.
