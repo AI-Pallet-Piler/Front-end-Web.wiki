@@ -45,16 +45,3 @@ A warning banner is displayed when items are running low on stock.
 
 ```ts
 <Link to="/inventory">View Inventory</Link>
-
-### 3. Statistics Overview
-
-The dashboard displays key warehouse statistics using card components.
-
-Displayed metrics:
-*Total Products
-*Active Orders
-*Low Stock Items
-Each metric is presented in a card containing:
-*An icon
-*A descriptive label
-*A highlighted numeric value
