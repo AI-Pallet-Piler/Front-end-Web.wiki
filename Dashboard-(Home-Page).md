@@ -1,6 +1,7 @@
 # Dashboard (Home Page)
 
-The **Dashboard** is the main entry point of the application after authentication. It provides a **high-level overview** of the warehouse and highlights important alerts that require attention.
+The **Dashboard** is the main entry point of the application after authentication.  
+It provides a **high-level overview** of the warehouse and highlights important alerts that require attention.
 
 ## Route
 
@@ -19,6 +20,8 @@ The Dashboard is designed to:
 
 **Accessible to:** Managers and Admins (protected by `ProtectedRoute`)
 
+---
+
 ## Main Features
 
 ### 1. Page Header
@@ -28,7 +31,9 @@ The page starts with:
 - A clear title (**Dashboard**)
 - A short descriptive subtitle explaining it's an overview page
 
-This helps users quickly understand their location in the application and the page's purpose.
+This helps users quickly understand their location within the application and the page's purpose.
+
+---
 
 ### 2. Low Stock Alert Banner
 
@@ -36,29 +41,35 @@ A warning banner is displayed when items are running low on stock.
 
 **Behavior:**
 
-- Shows the number of low-stock items (items with quantity ≤ 10)
+- Shows the number of low-stock items (**quantity 1–9**)  
+  (above 0 and below the threshold)
 - Uses an alert icon and orange/amber styling to draw attention
 - Contains a direct link to the **Inventory** page for quick action
 
 **Logic:**
 
-```typescript
-const lowStockItems = inventory.filter(item => item.quantity <= 10);
+```ts
+const LOW_STOCK_THRESHOLD = 10;
+
+const lowStockItems = inventory.filter(
+  item => item.quantity > 0 && item.quantity < LOW_STOCK_THRESHOLD
+);
 ```
+
 ---
 
-# 3. Statistics Overview (KPI Cards)
+### 3. Statistics Overview (KPI Cards)
 
 The dashboard displays key warehouse statistics using **StatCard components** arranged in a responsive grid.
 
 | Metric | Description | Calculation |
 |------|------|------|
 | Total Products | Count of all warehouse products | `products.length` |
-| Active Orders | Orders currently in progress (`NEW`, `PICKING`, `PACKING`) | Filter by status |
-| Completed Today | Orders completed within the current day | Filter by completion date |
-| Low Stock Items | Products below threshold (≤ 10 units) | Filter by quantity |
+| Active Orders | Orders in progress (`NEW`, `PICKING`, `PACKING`) | Filter by `OrderStatus` enum |
+| Completed Today | Orders with `SHIPPED` status and `completed_at` = today | Filter by status + date |
+| Low Stock Items | Products with quantity **1–9** (above 0, below threshold) | `qty > 0 && qty < 10` |
 
-Each metric is displayed in a **StatCard** containing:
+Each KPI is displayed using a reusable `StatCard` component containing:
 
 - An icon (product, package, truck, alert)
 - A descriptive label
@@ -69,7 +80,7 @@ Each metric is displayed in a **StatCard** containing:
 
 ---
 
-# Components Used
+## Components Used
 
 ```
 Dashboard (Page)
@@ -87,7 +98,7 @@ Dashboard (Page)
 
 ---
 
-# Data Flow
+## Data Flow
 
 ```mermaid
 graph TD
@@ -101,9 +112,9 @@ graph TD
     D --> F
     E --> F
 
-    F -->|Filter by Status| G[activeOrders]
-    F -->|Filter by Date| H[completedToday]
-    F -->|Filter by Qty| I[lowStockItems]
+    F -->|Filter by OrderStatus| G[activeOrders]
+    F -->|Filter by completed_at + SHIPPED| H[completedToday]
+    F -->|Filter qty > 0 && qty < 10| I[lowStockItems]
 
     G --> J[StatCard Grid]
     H --> J
@@ -114,9 +125,9 @@ graph TD
 
 ---
 
-# State Management
+## State Management
 
-## Local State
+### Local State
 
 ```ts
 interface DashboardState {
@@ -129,32 +140,44 @@ interface DashboardState {
 
 ---
 
-## Computed State (Memoized)
+### Computed State (Memoized)
 
 ```ts
-const activeOrders = useMemo(() => 
-  orders.filter(o => ["NEW", "PICKING", "PACKING"].includes(o.status)).length,
+const LOW_STOCK_THRESHOLD = 10;
+
+const activeOrders = useMemo(
+  () =>
+    orders.filter(o =>
+      [OrderStatus.NEW, OrderStatus.PICKING, OrderStatus.PACKING].includes(o.status)
+    ).length,
   [orders]
 );
 
-const completedToday = useMemo(() => 
-  orders.filter(o => {
-    const completed = new Date(o.updated_at);
-    const today = new Date();
-    return completed.toDateString() === today.toDateString();
-  }).length,
+const completedToday = useMemo(
+  () =>
+    orders.filter(o => {
+      if (o.status !== OrderStatus.SHIPPED) return false;
+
+      const completed = new Date(o.completed_at);
+      const today = new Date();
+
+      return completed.toDateString() === today.toDateString();
+    }).length,
   [orders]
 );
 
-const lowStockItems = useMemo(() => 
-  inventory.filter(i => i.quantity <= 10).length,
+const lowStockItems = useMemo(
+  () =>
+    inventory.filter(
+      i => i.quantity > 0 && i.quantity < LOW_STOCK_THRESHOLD
+    ).length,
   [inventory]
 );
 ```
 
 ---
 
-## Context State
+### Context State
 
 **AuthContext**
 
@@ -166,7 +189,7 @@ Used to determine:
 
 ---
 
-# User Flow Diagram
+## User Flow Diagram
 
 ```mermaid
 graph LR
@@ -183,7 +206,7 @@ graph LR
 
 ---
 
-# API Endpoints
+## API Endpoints
 
 | Method | Endpoint | Description |
 |------|------|------|
@@ -197,17 +220,17 @@ The dashboard uses `Promise.all()` to fetch all endpoints **in parallel**, reduc
 
 ---
 
-# Error Handling
+## Error Handling
 
 | Scenario | Behavior |
 |------|------|
-| API Failure | Error logged, empty arrays used as fallback |
+| API Failure | Error is logged and empty arrays are used as a safe fallback |
 | No Data | Cards display `0` but page still renders |
 | Unauthorized Access | `ProtectedRoute` redirects user to Login |
 
 ---
 
-# Dependencies
+## Dependencies
 
 | Category | Items |
 |------|------|
@@ -218,26 +241,31 @@ The dashboard uses `Promise.all()` to fetch all endpoints **in parallel**, reduc
 
 ---
 
-# Key Technical Notes
+## Key Technical Notes
 
 ### Performance
+
 Uses `useMemo` to prevent expensive metric recalculations on every render.
 
 ### Parallel Fetching
+
 Uses `Promise.all()` to fetch multiple APIs simultaneously.
 
 ### EU Number Format
-Handles comma (` , `) as decimal separator in inventory quantities.
+
+Handles comma (`,`) as decimal separator in inventory quantities.
 
 ### Responsive Design
+
 Tailwind CSS grid adapts layout for:
+
 - Mobile
 - Tablet
 - Desktop
 
 ---
 
-# Related Pages
+## Related Pages
 
 - [[Inventory]] – View and manage stock levels  
 - [[Orders]] – Manage warehouse orders  
