@@ -26,6 +26,7 @@ Each wiki page corresponds to a section in the sidebar and explains:
 Use the pages below to explore each part of the frontend:
 
 - [[Dashboard]] — Overview and alerts
+- [[Orders]] - Fulfillment depends on inventory
 - [[Products]] — Product management (view, add, edit)
 - [[Inventory]] — Inventory monitoring and stock management
 - [[Users]] — User management 
