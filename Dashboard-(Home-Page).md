@@ -42,7 +42,6 @@ A warning banner is displayed when items are running low on stock.
 **Behavior:**
 
 - Shows the number of low-stock items (**quantity 1–9**)  
-  (above 0 and below the threshold)
 - Uses an alert icon and orange/amber styling to draw attention
 - Contains a direct link to the **Inventory** page for quick action
 
