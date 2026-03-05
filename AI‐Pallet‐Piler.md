@@ -28,8 +28,8 @@ Use the pages below to explore each part of the frontend:
 - [[Dashboard]] — Overview and alerts
 - [[Products]] — Product management (view, add, edit)
 - [[Inventory]] — Inventory monitoring and stock management
-- [[Users]] — User management *(work in progress)*
-- [[Settings]] — Application settings *(planned)*
+- [[Users]] — User management 
+- [[Settings]] — Application settings 
 
 ---
 
